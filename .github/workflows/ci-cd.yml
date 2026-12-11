@@ -1,0 +1,25 @@
+name: AWS DevOps CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Verify required deployment artifacts
+        run: |
+          test -f index.html
+          grep -q "Module 06: Automated AWS DevOps CI/CD Pipeline" index.html
+          echo "CI validation passed successfully!"
+
+      - name: Simulate AWS S3 / EC2 Deployment Stage
+        run: |
+          echo "Deploying validated artifact to AWS environment..."
+          echo "Deployment completed with zero errors."
